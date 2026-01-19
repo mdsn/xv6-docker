@@ -2,7 +2,7 @@ services:
   xv6:
     build: .
     volumes:
-      # - riscv-toolchain:/opt/riscv
+      - riscv-toolchain:/opt/riscv
       - ./xv6-riscv:/xv6
       - ./entrypoint.sh:/entrypoint.sh
     working_dir: /xv6
@@ -10,5 +10,5 @@ services:
     command: make qemu
     entrypoint: [ "/bin/bash", "/entrypoint.sh" ]
 
-# volumes:
-  # riscv-toolchain:
+volumes:
+  riscv-toolchain:

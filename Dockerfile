@@ -37,14 +37,6 @@ RUN mkdir -p /opt/riscv
 # Add riscv to the PATH
 ENV PATH="/opt/riscv/bin:${PATH}"
 
-# Clone and build the toolchain
-WORKDIR /tmp
-RUN git clone https://github.com/riscv-collab/riscv-gnu-toolchain && \
-    cd riscv-gnu-toolchain && \
-    ./configure --prefix=/opt/riscv && \
-    make -j $(nproc) && \
-    rm -rf /tmp/riscv-gnu-toolchain
-
 # Clone and build QEMU
 RUN git clone https://github.com/qemu/qemu && \
     cd qemu && \
