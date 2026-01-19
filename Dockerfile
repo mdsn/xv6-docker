@@ -6,31 +6,29 @@ RUN apt-get update && apt-get install -y \
     autoconf \
     automake \
     autotools-dev \
+    bc \
+    binutils-riscv64-linux-gnu \
+    bison \
+    build-essential \
     curl \
+    flex \
+    gawk \
+    git \
+    gperf \
+    libexpat-dev \
+    libglib2.0-dev \
+    libgmp-dev \
+    libmpc-dev \
+    libmpfr-dev \
+    libtool \
+    ninja-build \
+    patchutils \
     python3 \
     python3-pip \
     python3-tomli \
-    libmpc-dev \
-    libmpfr-dev \
-    libgmp-dev \
-    gawk \
-    build-essential \
-    bison \
-    flex \
     texinfo \
-    gperf \
-    libtool \
-    patchutils \
-    bc \
-    zlib1g-dev \
-    libexpat-dev \
-    ninja-build \
-    git \
-    cmake \
-    libglib2.0-dev \
-    libslirp-dev \
-    ca-certificates \
     vim \
+    zlib1g-dev \
     && apt-get clean
 
 # Create the directory where the volume will mount the toolchain
@@ -41,9 +39,7 @@ ENV PATH="/opt/riscv/bin:${PATH}"
 
 # Clone and build the toolchain
 WORKDIR /tmp
-RUN #git config --global http.version HTTP/1.1 && \
-    #git config --global http.postBuffer 524288000 && \
-    git clone https://github.com/riscv-collab/riscv-gnu-toolchain && \
+RUN git clone https://github.com/riscv-collab/riscv-gnu-toolchain && \
     cd riscv-gnu-toolchain && \
     ./configure --prefix=/opt/riscv && \
     make -j $(nproc) && \
@@ -56,9 +52,5 @@ RUN git clone https://github.com/qemu/qemu && \
     ./configure --target-list=riscv64-softmmu && \
     make -j $(nproc) && \
     make install
-
-# RUN git clone https://github.com/mit-pdos/xv6-riscv && \
-#     cd xv6-riscv && \
-#     make
 
 WORKDIR /xv6
