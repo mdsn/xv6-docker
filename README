@@ -1,0 +1,11 @@
+# xv6
+
+This is a simple Docker setup to build the dependencies to run xv6. The dockerfile uses ubuntu as base image. It installs all dependencies listed in the xv6 website and clones and builds qemu for the riscv64 target. The riscv toolchain is installed at runtime into a mounted volume since it takes so long to build. It is installed to `/opt/riscv`.
+
+## Usage
+
+Clone the xv6 repository next to the Dockerfile into a directory named `xv6-riscv`.
+
+Build the image: `docker compose build`. Get into xv6: `docker compose run --rm xv6`. The riscv toolchain is built in the first run. Run it again to get into xv6.
+
+Source the `setenv.sh` script to get an `xv6` alias to get into xv6.
